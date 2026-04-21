@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Classification Web Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-robot"></i> ML Classification Platform</h1>
+                <p>Interactive Machine Learning Model Training & Evaluation</p>
+            </div>
+        </header>
+
+        <!-- Step Progress Indicator -->
+        <div class="step-progress">
+            <div class="steps-indicator">
+                <div class="step-item" id="step-indicator-1" data-step="1">
+                    <div class="step-circle">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="step-label">Upload</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item" id="step-indicator-2" data-step="2">
+                    <div class="step-circle">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="step-label">Analyze</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item" id="step-indicator-3" data-step="3">
+                    <div class="step-circle">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="step-label">Model</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item" id="step-indicator-4" data-step="4">
+                    <div class="step-circle">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="step-label">Results</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Step 1: File Upload Section -->
+            <section class="section active" id="step-1">
+                <div class="section-header">
+                    <h2><span class="step-number">1</span> Upload Dataset</h2>
+                    <p>Select a CSV or Excel file to begin</p>
+                </div>
+
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Drag & drop your file here or click to browse</p>
+                    <input type="file" id="file-input" accept=".csv,.xlsx,.xls" style="display: none;">
+                    <small>Supported formats: CSV, Excel (.xlsx, .xls)</small>
+                </div>
+
+                <button class="btn btn-primary" id="upload-btn" disabled>
+                    <i class="fas fa-upload"></i> Upload File
+                </button>
+
+                <div id="upload-status" class="status-message" style="display: none;"></div>
+            </section>
+
+            <!-- Step 2: Data Analysis Section -->
+            <section class="section" id="step-2">
+                <div class="section-header">
+                    <h2><span class="step-number">2</span> Data Analysis</h2>
+                    <p>Review your dataset information</p>
+                </div>
+
+                <div class="info-grid" id="data-info"></div>
+
+                <!-- Visualizations -->
+                <div class="visualizations-container" id="data-visualizations"></div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="back-btn-1">Back</button>
+                    <button class="btn btn-primary" id="next-btn-1">Next: Model Selection</button>
+                </div>
+            </section>
+
+            <!-- Step 3: Model Selection Section -->
+            <section class="section" id="step-3">
+                <div class="section-header">
+                    <h2><span class="step-number">3</span> Select Classification Model</h2>
+                    <p>Choose a machine learning model for your dataset</p>
+                </div>
+
+                <!-- Model Selection Grid -->
+                <div class="models-grid" id="models-grid"></div>
+
+                <!-- Model Information Panel -->
+                <div class="model-info-panel" id="model-info-panel" style="display: none;">
+                    <h3>Model Information</h3>
+                    <div id="model-instructions"></div>
+                </div>
+
+                <!-- Training Parameters -->
+                <div class="training-params">
+                    <h3>Training Parameters</h3>
+                    <div class="param-group">
+                        <label for="test-size-slider">Test Set Size</label>
+                        <div class="slider-container">
+                            <input type="range" id="test-size-slider" min="0.1" max="0.5" step="0.05" value="0.2">
+                            <span id="test-size-value">20%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="back-btn-2">Back</button>
+                    <button class="btn btn-success" id="train-btn">
+                        <i class="fas fa-play"></i> Train Model
+                    </button>
+                </div>
+
+                <div id="training-status" class="status-message" style="display: none;"></div>
+            </section>
+
+            <!-- Step 4: Training and Results Section -->
+            <section class="section" id="step-4">
+                <div class="section-header">
+                    <h2><span class="step-number">4</span> Model Training & Evaluation</h2>
+                    <p>View training results and model performance</p>
+                </div>
+
+                <!-- Training Progress -->
+                <div id="training-progress" style="display: none;">
+                    <h3>Training in Progress...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Training Information -->
+                <div class="info-grid" id="training-info"></div>
+
+                <!-- Evaluation Metrics -->
+                <div class="metrics-container" id="metrics-container" style="display: none;">
+                    <h3>Performance Metrics</h3>
+                    <div class="metrics-grid" id="metrics-grid"></div>
+                </div>
+
+                <!-- Visualizations -->
+                <div class="visualizations-container" id="result-visualizations"></div>
+
+                <!-- Prediction Section -->
+                <div class="prediction-section" id="prediction-section" style="display: none;">
+                    <h3>Make a Prediction</h3>
+                    <div class="prediction-form" id="prediction-form"></div>
+                    <div id="prediction-result" class="status-message" style="display: none;"></div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="back-btn-3">Back</button>
+                    <button class="btn btn-primary" id="download-btn" style="display: none;">
+                        <i class="fas fa-download"></i> Download Report
+                    </button>
+                    <button class="btn btn-info" id="new-analysis-btn">
+                        <i class="fas fa-redo"></i> New Analysis
+                    </button>
+                </div>
+
+                <div id="result-status" class="status-message" style="display: none;"></div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 ML Classification Platform | Powered by Flask & Machine Learning</p>
+        </footer>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="spinner" id="spinner" style="display: none;">
+        <div class="spinner-border"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/script_v2.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+you are an expert machine learning engineer, act as a data analyzer and proficient coder.
+you have to develop or design an interactive web application which have following features, requirements and restrictions:
+--Features:
+-there should be a form where user can upload any dataset.
+-there is an option for user to select any classification model (by default selected should be KNN).
+-when user upload any dataset there is a button which is used to apply that selected model on that given dataset.
+-the model should work in proper sequence of steps related to machine learning such as data preprocessing, model selection, model training, find or predict results, and evaluate the results. Understand the data and apply all the necessary steps.
+--Restriction:
+-use flask for web and python for backend logic.
+-dont mess up the code, code should be clear and understandable.
+-each phase of processing shold be displayed clearly on the web page.
+-visualize the data in graph form before model traing and after working (visualizing result).
+-use the graph type after understanding the data such as bar graph, line graph, scatter graph.
+-there should be instructuon about the model that how it works for the user on the top after model is selected.
+-install all the necessary or required model/packages.
